@@ -29,10 +29,31 @@
 
 除以下内容外，原项目所有文件均逐字节保持原样：
 
-1. `README.md` 末尾追加了「备份说明」一节（原内容未改动）；
-2. 新增本文件 `BACKUP_NOTICE.md`；
-3. 新增 `ORIGINAL_SHA256SUMS.txt`；
-4. 新增 `ORIGINAL_ARCHIVE/` 目录，内含原始源码归档及其 SHA256 校验文件。
+1. 删除原 `README.md` 中的「## ⭐ 支持项目（USDT）」整节（含 @AEFSX 致谢及 BNB / TRC20 / Polygon 打赏地址，系备份方移除，不属于原项目功能与代码）；
+2. 在 `README.md` 末尾追加了「备份说明」一节；
+3. 新增本文件 `BACKUP_NOTICE.md`；
+4. 新增 `ORIGINAL_SHA256SUMS.txt`；
+5. 新增 `ORIGINAL_ARCHIVE/` 目录，内含原始源码归档及其 SHA256 校验文件。
+
+## 新增的 GitHub Releases 与 Packages
+
+除仓库文件外，备份方还按原项目发布流程补充了以下内容：
+
+### Releases（标签 `3.12.1`）
+
+- `install.sh`、`panel_install.sh`：节点 / 面板安装脚本（仅 `REPO` 指向 `YTHJ/flyx`，并固定版本 `3.12.1`）；
+- `docker-compose-v4.yml`、`docker-compose-v6.yml`：Compose 配置（镜像指向 `ghcr.io/ythj/...:3.12.1`）；
+- `gost-amd64`、`gost-arm64` 及 `.sha256` 校验文件：原版 gost 二进制；
+- `flyx-3.12.1-source.tar.gz`：原始源码归档副本。
+
+### Packages（GHCR，原版镜像，多架构 linux/amd64 + linux/arm64）
+
+镜像内容（镜像 ID / 层摘要）与原版完全一致，仅命名空间由 `kure29` 改为 `ythj`：
+
+- `ghcr.io/ythj/flyx-panel-backend:3.12.1`（及 `:latest`）
+- `ghcr.io/ythj/flyx-panel-frontend:3.12.1`（及 `:latest`）
+- `ghcr.io/ythj/flyx-agent:3.12.1`（及 `:latest`）
+- 兼容别名：`ghcr.io/ythj/flux-panel-backend`、`ghcr.io/ythj/vite-frontend`、`ghcr.io/ythj/flux-agent`（`3.12.1` 及 `:latest`）
 
 ## 校验方法
 
@@ -47,4 +68,4 @@ sha256sum -c ORIGINAL_SHA256SUMS.txt
 
 ## English Notice
 
-This repository is an unofficial, unmodified backup archive of **FLYX 3.12.1** by **kure29** (https://github.com/kure29/flyx), whose original repository has been deleted. All original files are preserved byte-for-byte, except for a backup notice appended to the end of `README.md` and the additional backup metadata files listed above. The original open-source licenses (`LICENSE`, `LICENSE-APACHE`, `NOTICE`) remain in effect. Original source archive SHA256: `ee68ee419fb1fc67c664162c2af2889ce0fd4a0c65e2e1592b41586ca557a23b`.
+This repository is an unofficial, unmodified backup archive of **FLYX 3.12.1** by **kure29** (https://github.com/kure29/flyx), whose original repository has been deleted. All original files are preserved byte-for-byte, except for the removal of the "支持项目（USDT）" donation section from `README.md`, a backup notice appended to the end of `README.md`, and the additional backup metadata files listed above. The original open-source licenses (`LICENSE`, `LICENSE-APACHE`, `NOTICE`) remain in effect. Original source archive SHA256: `ee68ee419fb1fc67c664162c2af2889ce0fd4a0c65e2e1592b41586ca557a23b`.

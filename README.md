@@ -132,18 +132,6 @@ curl -L https://github.com/kure29/flyx/releases/latest/download/panel_install.sh
 - 感谢 [Vultr](https://www.vultr.com/) 通过其 Open Source Credits Program 为 FLYX 的开源开发与维护提供云基础设施额度支持。
 - 感谢 [Ciallo Network](https://ciallonet.works/aff.php?aff=215) 为 FLYX 赞助服务器资源支持。
 
-## ⭐ 支持项目（USDT）
-
-感谢 [@AEFSX](https://github.com/AEFSX) 为 FLYX 赞助一台服务器。
-
-如果 FLYX 对你有帮助，欢迎点一颗 ⭐ Star 或请作者喝杯咖啡：
-
-| 网络 | 地址 |
-| --- | --- |
-| **BNB (BEP20)** | `0x736f077bb3717b467d3da1576828dd6cbe089015` |
-| **TRC20** | `TWjh5CRZ2qe1NxzPgHWkwLA9zgMUfjijpH` |
-| **Polygon** | `0x736f077bb3717b467d3da1576828dd6cbe089015` |
-
 ---
 
 ## 📦 备份说明（非原项目内容）
@@ -152,8 +140,42 @@ curl -L https://github.com/kure29/flyx/releases/latest/download/panel_install.sh
 - **原项目地址**：https://github.com/kure29/flyx （原仓库已删除）
 - **备份作用**：本仓库为原项目的非官方原样备份存档，仅用于防止开源项目源码丢失，与原作者无关；项目仍沿用原开源许可证（详见 `LICENSE`、`LICENSE-APACHE`、`NOTICE`）。
 - **备份版本**：FLYX 3.12.1（2026-12-20 备份）
+
+### 原始文件校验
+
 - **原始源码归档**：`ORIGINAL_ARCHIVE/flyx-3.12.1-source.tar.gz`
 - **原始源码归档 SHA256**：`ee68ee419fb1fc67c664162c2af2889ce0fd4a0c65e2e1592b41586ca557a23b`
-- **全部原文件 SHA256 清单**：`ORIGINAL_SHA256SUMS.txt`（共 1546 个文件；原 `README.md` 的 SHA256 为 `3aedc1e966747496022711a58c9da7567280fc47060fee2b5e36316b2ebc8beb`）
-- **改动说明**：除本段追加在 `README.md` 末尾的备份说明外，原项目文件未做任何修改；另新增 `BACKUP_NOTICE.md`、`ORIGINAL_SHA256SUMS.txt` 与 `ORIGINAL_ARCHIVE/`。
-- **校验方式**：在仓库根目录执行 `sha256sum -c ORIGINAL_SHA256SUMS.txt`（`README.md` 因追加本说明会提示不一致，其原始 SHA256 见上），或校验原始归档：`cd ORIGINAL_ARCHIVE && sha256sum -c SHA256SUMS.txt`。
+- **全部原文件 SHA256 清单**：`ORIGINAL_SHA256SUMS.txt`（共 1546 个原始文件；清单自身 SHA256 为 `a2e064b30611dbbd9316cfeb006b1606bd35d7dded99eef68fffb68da4ba2008`）
+- **原 `README.md` 的 SHA256**：`3aedc1e966747496022711a58c9da7567280fc47060fee2b5e36316b2ebc8beb`
+- **校验方式**：在仓库根目录执行 `sha256sum -c ORIGINAL_SHA256SUMS.txt`（`README.md` 因备份方改动会提示不一致，其原始 SHA256 见上），或校验原始归档：`cd ORIGINAL_ARCHIVE && sha256sum -c SHA256SUMS.txt`。
+
+### 本仓库相对原项目的改动
+
+除以下内容外，原项目其余文件均逐字节保持原样：
+
+1. **删除**原 `README.md` 中的「## ⭐ 支持项目（USDT）」整节（含 @AEFSX 致谢及 BNB/TRC20/Polygon 打赏地址，系备份方移除，不属于原项目功能与代码）；
+2. 在 `README.md` 末尾**追加**本「备份说明」；
+3. **新增以下文件**：
+   - `BACKUP_NOTICE.md`：备份声明、改动说明与校验方法；
+   - `ORIGINAL_SHA256SUMS.txt`：原项目 1546 个文件的逐文件 SHA256 清单；
+   - `ORIGINAL_ARCHIVE/flyx-3.12.1-source.tar.gz`：原始源码归档（原封不动）；
+   - `ORIGINAL_ARCHIVE/SHA256SUMS.txt`：原始源码归档的 SHA256 校验文件。
+
+### GitHub Releases（标签 `3.12.1`）
+
+按原项目 `.github/workflows/docker-build.yml` 的发布流程重建，资产清单：
+
+- `install.sh`、`panel_install.sh`：节点 / 面板安装脚本（仅将 `REPO` 指向 `YTHJ/flyx` 并固定版本 `3.12.1`）；
+- `docker-compose-v4.yml`、`docker-compose-v6.yml`：Compose 配置（镜像指向 `ghcr.io/ythj/...:3.12.1`）；
+- `gost-amd64`、`gost-arm64`：原版 gost 二进制（与原版逐字节一致）；
+- `gost-amd64.sha256`、`gost-arm64.sha256`：gost 二进制校验文件；
+- `flyx-3.12.1-source.tar.gz`：原始源码归档副本。
+
+### GitHub Packages（GHCR，原版镜像）
+
+原版多架构镜像（linux/amd64、linux/arm64）按原镜像摘要原样推送，镜像内容（镜像 ID / 层摘要）保持不变，仅命名空间由 `kure29` 改为备份仓库所有者 `ythj`：
+
+- `ghcr.io/ythj/flyx-panel-backend:3.12.1`（以及 `:latest`）
+- `ghcr.io/ythj/flyx-panel-frontend:3.12.1`（以及 `:latest`）
+- `ghcr.io/ythj/flyx-agent:3.12.1`（以及 `:latest`）
+- 兼容别名：`ghcr.io/ythj/flux-panel-backend:3.12.1`、`ghcr.io/ythj/vite-frontend:3.12.1`、`ghcr.io/ythj/flux-agent:3.12.1`（同样含 `:latest`）
